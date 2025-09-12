@@ -149,7 +149,6 @@ def get_named_token(scope, realm, name, user, password, url=None,
 
 
 def is_valid(token: dict):
-    now = time.time()
     return token and now < (token.get('creation_time', 0) + token.get('expires_in', 0))
 
 
