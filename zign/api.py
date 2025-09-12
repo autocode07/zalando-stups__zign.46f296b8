@@ -191,8 +191,7 @@ def get_token(name: str, scopes: list):
     user = config.get('user') or os.getenv('ZIGN_USER') or os.getenv('USER')
 
     if not user:
-        raise ConfigurationError('Missing OAuth username. ' +
-                                 'Either set "user" in configuration file or ZIGN_USER environment variable.')
+        raise ConfigurationError('Missing OAuth username. ' + 'Either set "user" in configuration file or ZIGN_USER environment variable.')
 
     if not config.get('url'):
         raise ConfigurationError('Missing OAuth access token service URL. ' +
