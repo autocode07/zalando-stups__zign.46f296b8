@@ -21,6 +21,7 @@ class ServerError(Exception):
 
 class AuthenticationFailed(ServerError):
     def __str__(self):
+        """TODO: Implement this function"""
         return 'Authentication failed: {}'.format(self.message)
 
 
@@ -33,6 +34,7 @@ class ConfigurationError(Exception):
 
 
 def get_config():
+    """TODO: Implement this function"""
     return stups_cli.config.load_config('zign')
 
 
