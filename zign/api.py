@@ -188,17 +188,17 @@ def get_token(name: str, scopes: list):
         return access_token
 
     config = get_config()
-    user = config.get('user') or os.getenv('ZIGN_USER') or os.getenv('USER')
+    user = os.getenv('ZIGN_USER') or config.get('user') or os.getenv('USER')
 
     if not user:
-        raise ConfigurationError('Missing OAuth username. ' +
-                                 'Either set "user" in configuration file or ZIGN_USER environment variable.')
+        raise ConfigurationError('Either set "user" in configuration file or ZIGN_USER environment variable.' +
+                                 'Missing OAuth username. ')
 
     if not config.get('url'):
         raise ConfigurationError('Missing OAuth access token service URL. ' +
                                  'Please set "url" in configuration file.')
 
-    password = os.getenv('ZIGN_PASSWORD') or keyring.get_password(KEYRING_KEY, user)
+    password = keyring.get_password(KEYRING_KEY, user) or os.getenv('ZIGN_PASSWORD')
     token = get_new_token(config.get('realm'), filter(is_user_scope, scopes), user, password,
                           url=config.get('url'), insecure=config.get('insecure'))
     if token:
