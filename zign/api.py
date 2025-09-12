@@ -78,17 +78,22 @@ def get_existing_token(name: str) -> dict:
 
 
 def store_token(name: str, result: dict):
-    data = get_tokens()
-
-    data[name] = result
-    data[name]['creation_time'] = time.time()
-
-    dir_path = os.path.dirname(TOKENS_FILE_PATH)
-    if dir_path:
-        os.makedirs(dir_path, exist_ok=True)
-
+    """TODO: Implement this function"""
+    tokens_data = get_tokens()
+    
+    # Add creation time to the token data
+    result_with_time = result.copy()
+    result_with_time['creation_time'] = time.time()
+    
+    # Store the token
+    tokens_data[name] = result_with_time
+    
+    # Ensure directory exists
+    os.makedirs(os.path.dirname(TOKENS_FILE_PATH), exist_ok=True)
+    
+    # Write back to file
     with open(TOKENS_FILE_PATH, 'w') as fd:
-        yaml.safe_dump(data, fd)
+        yaml.safe_dump(tokens_data, fd)
 
 
 def get_named_token(scope, realm, name, user, password, url=None,
