@@ -33,6 +33,7 @@ class ConfigurationError(Exception):
 
 
 def get_config():
+    """TODO: Implement this function"""
     return stups_cli.config.load_config('zign')
 
 
