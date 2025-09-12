@@ -180,9 +180,6 @@ def get_token(name: str, scopes: list):
     # first try if a token exists already
     token = get_existing_token(name)
 
-    if token:
-        return token['access_token']
-
     access_token = get_service_token(name, scopes)
     if access_token:
         return access_token
