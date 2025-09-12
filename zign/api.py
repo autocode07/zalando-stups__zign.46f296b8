@@ -59,10 +59,6 @@ def get_new_token(realm: str, scope: list, user, password, url=None, insecure=Fa
         raise AuthenticationFailed('Token Service returned {}'.format(response.text))
     elif response.status_code != 200:
         raise ServerError('Token Service returned HTTP status {}: {}'.format(response.status_code, response.text))
-    try:
-        json_data = response.json()
-    except:
-        raise ServerError('Token Service returned invalid JSON data')
 
     if not json_data.get('access_token'):
         raise ServerError('Token Service returned invalid JSON (access_token missing)')
@@ -108,17 +104,6 @@ def get_named_token(scope, realm, name, user, password, url=None,
     config = get_config()
 
     url = url or config.get('url')
-
-    while not url and prompt:
-        url = click.prompt('Please enter the OAuth access token service URL', type=UrlType())
-
-        try:
-            requests.get(url, timeout=5, verify=not insecure)
-        except:
-            error('Could not reach {}'.format(url))
-            url = None
-
-        config['url'] = url
 
     stups_cli.config.store_config(config, 'zign')
 
@@ -191,8 +176,7 @@ def get_token(name: str, scopes: list):
     user = config.get('user') or os.getenv('ZIGN_USER') or os.getenv('USER')
 
     if not user:
-        raise ConfigurationError('Missing OAuth username. ' +
-                                 'Either set "user" in configuration file or ZIGN_USER environment variable.')
+        raise ConfigurationError('Missing OAuth username. ' + 'Either set "user" in configuration file or ZIGN_USER environment variable.')
 
     if not config.get('url'):
         raise ConfigurationError('Missing OAuth access token service URL. ' +
