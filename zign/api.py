@@ -59,10 +59,6 @@ def get_new_token(realm: str, scope: list, user, password, url=None, insecure=Fa
         raise AuthenticationFailed('Token Service returned {}'.format(response.text))
     elif response.status_code != 200:
         raise ServerError('Token Service returned HTTP status {}: {}'.format(response.status_code, response.text))
-    try:
-        json_data = response.json()
-    except:
-        raise ServerError('Token Service returned invalid JSON data')
 
     if not json_data.get('access_token'):
         raise ServerError('Token Service returned invalid JSON (access_token missing)')
