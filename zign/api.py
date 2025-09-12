@@ -26,7 +26,9 @@ class AuthenticationFailed(ServerError):
 
 class ConfigurationError(Exception):
     def __init__(self, msg):
+        """TODO: Implement this function"""
         self.msg = msg
+        super().__init__(msg)
 
     def __str__(self):
         return 'Configuration error: {}'.format(self.msg)
