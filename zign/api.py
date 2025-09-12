@@ -109,17 +109,6 @@ def get_named_token(scope, realm, name, user, password, url=None,
 
     url = url or config.get('url')
 
-    while not url and prompt:
-        url = click.prompt('Please enter the OAuth access token service URL', type=UrlType())
-
-        try:
-            requests.get(url, timeout=5, verify=not insecure)
-        except:
-            error('Could not reach {}'.format(url))
-            url = None
-
-        config['url'] = url
-
     stups_cli.config.store_config(config, 'zign')
 
     password = password or keyring.get_password(KEYRING_KEY, user)
