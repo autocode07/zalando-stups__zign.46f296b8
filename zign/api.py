@@ -20,7 +20,9 @@ class ServerError(Exception):
 
 
 class AuthenticationFailed(ServerError):
+
     def __str__(self):
+        """TODO: Implement this function"""
         return 'Authentication failed: {}'.format(self.message)
 
 
