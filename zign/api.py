@@ -13,6 +13,8 @@ from .config import KEYRING_KEY, TOKENS_FILE_PATH
 
 class ServerError(Exception):
     def __init__(self, message):
+        """TODO: Implement this function"""
+        super().__init__(message)
         self.message = message
 
     def __str__(self):
