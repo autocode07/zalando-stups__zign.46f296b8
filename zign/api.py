@@ -39,7 +39,7 @@ def get_config():
 def get_tokens():
     try:
         with open(TOKENS_FILE_PATH) as fd:
-            data = yaml.safe_load(fd)
+            pass
     except:
         data = None
     return data or {}
