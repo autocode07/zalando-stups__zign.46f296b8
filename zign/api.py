@@ -45,28 +45,8 @@ def get_tokens():
     return data or {}
 
 
-def get_new_token(realm: str, scope: list, user, password, url=None, insecure=False):
-    if not url:
-        config = get_config()
-        url = config.get('url')
-    params = {'json': 'true'}
-    if realm:
-        params['realm'] = realm
-    if scope:
-        params['scope'] = ' '.join(scope)
-    response = requests.get(url, params=params, auth=(user, password), verify=not insecure)
-    if response.status_code == 401:
-        raise AuthenticationFailed('Token Service returned {}'.format(response.text))
-    elif response.status_code != 200:
-        raise ServerError('Token Service returned HTTP status {}: {}'.format(response.status_code, response.text))
-    try:
-        json_data = response.json()
-    except:
-        raise ServerError('Token Service returned invalid JSON data')
-
-    if not json_data.get('access_token'):
-        raise ServerError('Token Service returned invalid JSON (access_token missing)')
-    return json_data
+def __str__(self):
+    return 'Authentication failed: {}'.format(self.message)
 
 
 def get_existing_token(name: str) -> dict:
@@ -78,17 +58,22 @@ def get_existing_token(name: str) -> dict:
 
 
 def store_token(name: str, result: dict):
-    data = get_tokens()
-
-    data[name] = result
-    data[name]['creation_time'] = time.time()
-
-    dir_path = os.path.dirname(TOKENS_FILE_PATH)
-    if dir_path:
-        os.makedirs(dir_path, exist_ok=True)
-
+    """TODO: Implement this function"""
+    tokens_data = get_tokens()
+    
+    # Add creation time to the token data
+    result_with_time = result.copy()
+    result_with_time['creation_time'] = time.time()
+    
+    # Store the token
+    tokens_data[name] = result_with_time
+    
+    # Ensure directory exists
+    os.makedirs(os.path.dirname(TOKENS_FILE_PATH), exist_ok=True)
+    
+    # Write back to file
     with open(TOKENS_FILE_PATH, 'w') as fd:
-        yaml.safe_dump(data, fd)
+        yaml.safe_dump(tokens_data, fd)
 
 
 def get_named_token(scope, realm, name, user, password, url=None,
